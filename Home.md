@@ -62,6 +62,8 @@ and then geodesic length could be calculated on the *sf* line. I think that'd do
 ## Outputs
 
 - Will be helpful to have geopackages of districts, constructed reference shapes with data, and the fragments with area-weighted data
+- Map population-weighted center of each district, perhaps as a white dot for each? Some will be too close to label clearly
+- 
 
 ## Odds and ends
 
