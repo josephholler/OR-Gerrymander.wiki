@@ -55,10 +55,13 @@ and then geodesic length could be calculated on the *sf* line. I think that'd do
 - the more judgmental 'packing' and 'cracking' terms could be used when there's clear evidence of gerrymandering
 - Cdiff or Delta-C?
 
-## Graph of C's
+## Graphs / Results
 
 - multiple overlapping symbols, at least in my software versions
 
+## Outputs
+
+- Will be helpful to have geopackages of districts, constructed reference shapes with data, and the fragments with area-weighted data
 
 ## Odds and ends
 
