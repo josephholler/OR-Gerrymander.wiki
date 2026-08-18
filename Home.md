@@ -4,6 +4,7 @@ Welcome to the OR-Gerrymander wiki!
 
 - [ ] metadata / record for states with multiple years / district configurations, e.g. the parameters from the header YAML
 - [ ] may need to use `blocks`, which would need to be stored in the `private` folder
+- [ ] redistricting data hub may also provide data disaggregated/interpolated to blocks
 - [ ] Allow older election data to be used; Because redistricting hub is so consistent with variable names and you've implemented a row-wise sum of votes by a list of properties, let's step back from using `G24PRER` and a grep function to just looking for the `R` and `D` codes in the seventh character, or even to switch between "presidential" PRE and "congressional" CON elections. 
 - [ ] Allow users to define the minority political party (DEM or REP), and output text after determining the minority party saying what the minority was.
 - [ ] replace race_vars with one minority_vars list using exclusively the P4 variables to breakdown by ethnicity and race, such that, e.g. Black Hispanic voting-age people are counted only has Hispanic. Include the `minority` variable calculated earlier, which is the **inclusive** version of a minority definition from the perspective of a single minority group. Include an all-encompassing coalition "minority" variable as well (total - non-hispanic white)
