@@ -18,6 +18,7 @@ Welcome to the OR-Gerrymander wiki!
 - [ ] regarding minority groups: we could also add a group_label along the lines of "All Minorities" or "coalition" to be calculated as `P4_001N - P4_005N`  (total - not Hispanic, White alone) for the `coalition` minority-majority idea.
 - [ ] I think desc-race and desc-hispanic should be one table, relying exclusively on `P4` variables that differentiate race and ethnicity
 - [ ] Simultaneously, our `minority` variable is an inclusive one at present. Should we just make an `inclusive` version and an `exclusive` version of each minority variable? People will ultimately want to know the results of both versions of the analysis.
+- [ ] also show a total-population basis, not only voting-age population
 
 ## Dot density mapping
 
@@ -25,6 +26,7 @@ Welcome to the OR-Gerrymander wiki!
 - [ ] render district boundaries above dot density layer
 - [ ] You can re-use the 'minority' and 'Total' variables already calculated rather than re-calculating them.
 - [ ] sometimes a larger dot with more transparency may be more visible 
+- [ ] change the racial highlight color; blue and grey are too similar to read
 
 ## Visualizing voting data
 
@@ -65,6 +67,8 @@ and then geodesic length could be calculated on the *sf* line. I think that'd do
 - Will be helpful to have geopackages of districts, constructed reference shapes with data, and the fragments with area-weighted data
 - Map population-weighted center of each district, perhaps as a white dot for each? Some will be too close to label clearly
 - Rather than filled circles on figure 6, perhaps double-code with shapes and color without a fill, so that they can be visible when they overlap
+- [ ] add the geometric centroid on Fig 5 to show how far the weighted centroid sits
+- [ ] Fig 6: overlay a 'packing'/'cracking' label on the district graphics; decide whether to apply it to Figs 7-10
 
 ## Odds and ends
 
