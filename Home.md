@@ -2,16 +2,27 @@ Welcome to the OR-Gerrymander wiki!
 
 ## Input options & metadata
 
-- [ ] Include statement "“This map was created using data from the Redistricting Data Hub, redistrictingdatahub.org.”
-- [ ] metadata / record for states with multiple years / district configurations, e.g. the parameters from the header YAML
+- [x] Include statement "This map was created using data from the Redistricting Data Hub, redistrictingdatahub.org."
+--- Pyung added the RDH attribution line to the data-sources section (3.2.1).
+- [x] metadata / record for states with multiple years / district configurations, e.g. the parameters from the header YAML
+--- Pyung: result_set encodes state + group + year + resolution (+ plan); run_params.txt is saved in each result folder. Running or comparing multiple years together is a separate item.
 - [x] may need to use `blocks`, which would need to be stored in the `private` folder
-- [x] redistricting data hub may also provide data disaggregated/interpolated to blocks (they do calculate this later, 
-- [ ] Allow older election data to be used; Because redistricting hub is so consistent with variable names and you've implemented a row-wise sum of votes by a list of properties, let's step back from using `G24PRER` and a grep function to just looking for the `R` and `D` codes in the seventh character, or even to switch between "presidential" PRE and "congressional" CON elections. 
-- [ ] Allow users to define the minority political party (DEM or REP), and output text after determining the minority party saying what the minority was.
-- [ ] replace race_vars with one minority_vars list using exclusively the P4 variables to breakdown by ethnicity and race, such that, e.g. Black Hispanic voting-age people are counted only has Hispanic. Include the `minority` variable calculated earlier, which is the **inclusive** version of a minority definition from the perspective of a single minority group. Include an all-encompassing coalition "minority" variable as well (total - non-hispanic white)
-- [ ] allow for alternative district files / configurations
-- [ ] because we will want to be able to have 2+ analyses for the same state/year combination, we will need additional information embedded in codes / and folder or subfolder names. I.e. the `result_set` variable needs more information. It is also helpful to save a text file within the result set specifying the data used for the analysis (i.e. a copy of the header data)
-- [ ] add Emily as an author of the `Rmd` file
+--- Joe switched the census download to geography = "block".
+--- Pyung added a `resolution` param (block.gpkg / block_groups.gpkg). All inputs now live under private, since RDH data cannot be redistributed and block data is too large to commit.
+- [x] redistricting data hub may also provide data disaggregated/interpolated to blocks (they do calculate this later,
+--- Joe confirmed RDH provides block-disaggregated election results (e.g. "2024 General Election Results Disaggregated to the 2020 Block"), available later.
+- [ ] Consider an API-key based download for the RDH precinct data, to automate acquisition and scale across states and years instead of manual downloads.
+- [x] Allow older election data to be used; ... step back from `G24PRER` and a grep function to just looking for the `R` and `D` codes in the seventh character, or even to switch between "presidential" PRE and "congressional" CON elections.
+--- Pyung replaced the G24PRER grep with position-based detection (year = chars 2-3, office = 4-6, party = 7th character), driven by the `vote_year` and `office` params.
+- [x] Allow users to define the minority political party (DEM or REP), and output text after determining the minority party saying what the minority was.
+--- Pyung added a `minority_party` param (auto / DEM / REP) and a document line stating the chosen party. Naming (minority vs focal party) is a meeting item.
+- [ ] replace race_vars with one minority_vars list using exclusively the P4 variables ... Include an all-encompassing coalition "minority" variable as well (total - non-hispanic white)
+- [x] allow for alternative district files / configurations
+--- Pyung added a `plan` param to select a specific district file in the state folder; the plan also feeds result_set so plans do not overwrite each other.
+- [x] because we will want to be able to have 2+ analyses for the same state/year combination ... the `result_set` variable needs more information ... save a text file within the result set ...
+--- Pyung: result_set encodes the settings so 2+ runs do not overwrite, and run_params.txt records the header params in each result folder.
+- [x] add Emily as an author of the `Rmd` file
+--- Pyung added Emily Zhou as an author.
 
 ## Defining minority groups
 
@@ -23,6 +34,8 @@ Welcome to the OR-Gerrymander wiki!
 
 ## Dot density mapping
 
+- [x] auto-skip dot density at fine (block) resolution
+--- Pyung: the dot-density chunk runs only when `do_dots` (`geo != "block"`); shows at block group, skips at block.
 - [ ] store dot density point layer as a geopackage (data/derived/public/State/... for possible use in other software
 - [ ] render district boundaries above dot density layer
 - [ ] You can re-use the 'minority' and 'Total' variables already calculated rather than re-calculating them.
@@ -81,7 +94,9 @@ and then geodesic length could be calculated on the *sf* line. I think that'd do
 
 
 
-- [ ] scaling voting data: redistricting hub uses reliable codes. Character 1: G for general election. Characters 4-6: office type, e.g. PRE for president. Character 7: Party. D : democrat, L : libertarian, N : no party, O : other, R: republican
+- [x] scaling voting data: redistricting hub uses reliable codes. Character 1: G for general election. Characters 4-6: office type, e.g. PRE for president. Character 7: Party. D : democrat, L : libertarian, N : no party, O : other, R: republican
+--- Pyung: same work as the "older election / 7th character" item above.
+
 
 ## Nicely done
 
