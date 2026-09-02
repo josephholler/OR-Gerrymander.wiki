@@ -23,14 +23,21 @@ Welcome to the OR-Gerrymander wiki!
   - Pyung: result_set encodes the settings so 2+ runs do not overwrite, and run_params.txt records the header params in each result folder.
 - [x] add Emily as an author of the `Rmd` file
   - Pyung added Emily Zhou as an author.
+- [ ] keep several district-plan files in the input folder (private, alongside the RDH data).
+- [ ] make the district plan selectable (e.g. SB4). When a plan is named, carry the plan name into the saved HTML output (filename or title); if none is named, default to that year's plan
 
 ## Defining minority groups
 
-- [ ] it's a very thorny question whether minority groups should be defined by their race/ethnicity *alone* or in combination with other groups. In the middle of the two, two-or-more responses could be divided amongst the races they report. The legal answer to this question is up in the air, buried in the details of court briefs, and more crucial now that multi-race reporting is possible and more common. I can't discern whether any court case has decided how this should be calculated, and it weighs on both the block-voting and compact minority-majority district Gingles preconditions. Some expert witnesses simply calculate multiple versions and present them all as evidence. 
-- [ ] regarding minority groups: we could also add a group_label along the lines of "All Minorities" or "coalition" to be calculated as `P4_001N - P4_005N`  (total - not Hispanic, White alone) for the `coalition` minority-majority idea.
-- [ ] I think desc-race and desc-hispanic should be one table, relying exclusively on `P4` variables that differentiate race and ethnicity
-- [ ] Simultaneously, our `minority` variable is an inclusive one at present. Should we just make an `inclusive` version and an `exclusive` version of each minority variable? People will ultimately want to know the results of both versions of the analysis.
-- [ ] also show a total-population basis, not only voting-age population
+- [x] it's a very thorny question whether minority groups should be defined by their race/ethnicity *alone* or in combination with other groups. In the middle of the two, two-or-more responses could be divided amongst the races they report. The legal answer to this question is up in the air, buried in the details of court briefs, and more crucial now that multi-race reporting is possible and more common. I can't discern whether any court case has decided how this should be calculated, and it weighs on both the block-voting and compact minority-majority district Gingles preconditions. Some expert witnesses simply calculate multiple versions and present them all as evidence.
+- Default is alone (exclusive); provide inclusive and exclusive both, selectable; defer the divided-among-races method for now
+- [x] regarding minority groups: we could also add a group_label along the lines of "All Minorities" or "coalition" to be calculated as `P4_001N - P4_005N`  (total - not Hispanic, White alone) for the `coalition` minority-majority idea.
+- [ ] Include a coalition row (total - non-Hispanic White alone) in the merged table
+- [x] I think desc-race and desc-hispanic should be one table, relying exclusively on `P4` variables that differentiate race and ethnicity
+- [ ] Rows are the mutually exclusive P4 categories (non-Hispanic White alone, Black alone, AIAN alone, Asian alone, NHPI alone, Some Other Race alone, Two or More, Hispanic any race), a coalition row above Total, highlight the group of interest, columns show count and percent on both total-population and VAP bases
+- [x] Simultaneously, our `minority` variable is an inclusive one at present. Should we just make an `inclusive` version and an `exclusive` version of each minority variable? People will ultimately want to know the results of both versions of the analysis.
+- [ ] Make both versions of each minority variable, selectable
+- [x] also show a total-population basis, not only voting-age population
+- [ ] Folded into the merged table above (total-population and VAP columns side by side)
 
 ## Dot density mapping
 
@@ -51,6 +58,12 @@ Welcome to the OR-Gerrymander wiki!
 
 - [ ] presently, code applies AWR to racial data from census units into districts twice
 - [ ] presently, Joe's code kept renaming variables (e.g. Total, awTotal, bgTotal...) throughout the areal reaggegation process, but Pyung's code had maintained the same name throughout (census units -> fragments -> districts). Pyung's approach is probably better.
+- [ ] refactor AWR into two reusable functions and remove the duplicate race AWR
+  - goal. one directional flow upstream to downstream, so no step reaches back to recompute; each derived value computed once at its stage and carried forward
+  - F1 disaggregate. coarse unit down to fragments, output fragment geometries with area-weighted (and VAP-weighted where needed) values
+  - F2 aggregate. sum fragments up into the target unit (district or reference shape) and join
+  - naming. keep one root variable name through the pipeline (Pyung's style), and mark the step with an aggregate/disaggregate prefix or suffix (e.g. disaggregate_to_fragments(), aggregate_to_district(); totV_disagg vs totV_agg)
+- [ ] state which population every quantity uses. total population vs voting-age population (VAP), and the source unit where relevant (e.g. precinct). apply it to variable names (pop_total vs pop_vap), table headers, axis labels, and legends. no bare "population" or "minority share" without the basis named
 
 ## CRSs
 
@@ -75,6 +88,26 @@ and then geodesic length could be calculated on the *sf* line. I think that'd do
 ## Graphs / Results
 
 - multiple overlapping symbols, at least in my software versions
+- [ ] replace the single 50% threshold with a 47.5% and 52.5% pair of lines, showing a margin band instead of a hard cut
+
+### CPC decomposition figure (redesign of Joe's figure)
+Purpose. This figure shows what the single ΔC diff score cannot, which regions the district captured and excluded and how their composition differs. Keep it easy to interpret and non-redundant. CPC only, since captured is always empty for convex hull and MBC.
+
+- [ ] order districts by the length of the identity region, currently ordered by ΔC (flagged important)
+- [ ] keep the identity bar centered, origin in the middle, centered on identity not on the total
+- [ ] pair the figure with a statewide map, match districts by color or by name
+- [ ] put the legend inside the plot
+- [ ] basis differs by analysis. minority version on total population, partisan version on total votes
+- [ ] be careful with a numeric axis. axis numbers can be misinterpreted, so label what one unit of length means and what the stacked bar total represents, or avoid raw numbers
+
+Open (needs a decision)
+- [ ] size encoding. region size (population) via bar thickness or weight, or leave marks uniform. trade off against color contrast
+- [ ] whether to use a total-population axis and a VAP axis at all, given the axis-number caution
+- [ ] bivariate color (two variables on two color axes) or single-variable color
+- [ ] the middle version between minority and partisan (the "???" in the memo), what it is if anything
+
+Pyung's Memo (not a team item yet)
+- dumbbell / paired-dot alternative. one row per district, an excluded-region dot and a captured-region dot on a minority-share axis, direction reads from dot position. prototype available
 
 ## Outputs
 
@@ -83,6 +116,7 @@ and then geodesic length could be calculated on the *sf* line. I think that'd do
 - Rather than filled circles on figure 6, perhaps double-code with shapes and color without a fill, so that they can be visible when they overlap
 - [ ] add the geometric centroid on Fig 5 to show how far the weighted centroid sits
 - [ ] Fig 6: overlay a 'packing'/'cracking' label on the district graphics; decide whether to apply it to Figs 7-10
+- [ ] create an output folder for saved maps and figures (not just the gpkg layers), written to disk per result_set
 
 ## Odds and ends
 
@@ -91,13 +125,24 @@ and then geodesic length could be calculated on the *sf* line. I think that'd do
 - [ ] clean up unused data input files
 - [ ] re-useable area-weigthing functions? F1: up until the fragments, output polygon geometries & area-weighted values; F2: aggregate fragments & join to target geometries
 
-
-
-
 - [x] scaling voting data: redistricting hub uses reliable codes. Character 1: G for general election. Characters 4-6: office type, e.g. PRE for president. Character 7: Party. D : democrat, L : libertarian, N : no party, O : other, R: republican
   - Pyung: same work as the "older election / 7th character" item above.
+
+## Edge effects
+Make edge effects measurable and visible rather than hidden, to support the claim that ΔC localizes and handles edge effects rather than being immune to them. Empty space (ocean, unpopulated land) is already handled by population weighting. The real exposure is boundary districts where population exists across the line but is not in our data. Only the districts touching the study-area boundary are exposed, unlike neighbor-based measures where every boundary voter is affected.
+
+- [ ] estimate the population center by random sampling of population points
+  - block group level first for speed, refine to block later
+  - iterate the sampling and average for a stable centroid
+- [ ] quantify how much edge each district has (edge exposure), and the total size of the region the reference circle loses across the study-area boundary
+- [ ] measure how much the equal-population circle deviates from the actual district, and how much of that deviation is edge-induced for boundary districts
+- [ ] map it as a choropleth so edge-affected districts are obvious on the map
+- [ ] keep the edge-effect sensitivity test in a separate file, not in the main document
+
+
 
 ## Nicely done
 
 - [ ] bounding box for cartography!
 - [ ] smart implementation of `have_votes` variable
+
