@@ -80,10 +80,16 @@ and then geodesic length could be calculated on the *sf* line. I think that'd do
 
 ## Language
 
-- packing could be called "concentration" in all cases, even when it's minor/insignificant
-- cracking could be called "dispersion"
-- the more judgmental 'packing' and 'cracking' terms could be used when there's clear evidence of gerrymandering
-- Cdiff or Delta-C?
+- [x] packing could be called "concentration" in all cases, even when it's minor/insignificant
+- [x] cracking could be called "dispersion"
+- [x] the more judgmental 'packing' and 'cracking' terms could be used when there's clear evidence of gerrymandering
+- [ ] use neutral terms first, Concentration and Dilution, not packing/cracking
+  - both packing and cracking can produce concentration in some districts and dilution in others, and the interpretation depends on thresholds that may affect election results
+  - reserve the more judgmental packing/cracking terms for clear gerrymandering evidence
+  - TN example. districts 5 and 9, used to crack the Memphis minority, read as concentration because their population centers sit farther away, while district 8, closest to Memphis, reads as dilution
+
+- [x] Cdiff or Delta-C?
+- [ ] rename the metric from Cdiff to Delta-C (ΔC) throughout the code and text
 
 ## Graphs / Results
 
