@@ -107,24 +107,19 @@ Welcome to the OR-Gerrymander wiki!
   - Pyung: the figure marks a tight band at 47.5 and 52.5 and a wider band at 45 and 55 with dashed lines, and the caption explains them.
 
 
-### CPC decomposition figure (redesign of Joe's figure)
-Purpose. This figure shows what the single ΔC diff score cannot, which regions the district captured and excluded and how their composition differs. Keep it easy to interpret and non-redundant. CPC only, since captured is always empty for convex hull and MBC.
-
-- [ ] order districts by the length of the identity region, currently ordered by ΔC (flagged important)
-- [ ] keep the identity bar centered, origin in the middle, centered on identity not on the total
-- [ ] pair the figure with a statewide map, match districts by color or by name
-- [ ] put the legend inside the plot
-- [ ] basis differs by analysis. minority version on total population, partisan version on total votes
-- [ ] be careful with a numeric axis. axis numbers can be misinterpreted, so label what one unit of length means and what the stacked bar total represents, or avoid raw numbers
-
-Open (needs a decision)
-- [ ] size encoding. region size (population) via bar thickness or weight, or leave marks uniform. trade off against color contrast
-- [ ] whether to use a total-population axis and a VAP axis at all, given the axis-number caution
-- [ ] bivariate color (two variables on two color axes) or single-variable color
-- [ ] the middle version between minority and partisan (the "???" in the memo), what it is if anything
-
-Pyung's Memo (not a team item yet)
-- dumbbell / paired-dot alternative. one row per district, an excluded-region dot and a captured-region dot on a minority-share axis, direction reads from dot position. prototype available
+## CPC decomposition figure
+- Renamed the "identity" region to "overlap" throughout, because "identity" was confusing (it reads like racial identity in this context and does not convey the meaning); "overlap" says plainly what it is, the part inside both the district and its equal-population circle.
+- Rebuilt the stacked bar as a dumbbell. The dumbbell puts one captured dot and one excluded dot per district on a share axis, so direction and mechanism read at a glance.
+- [x] keep the overlap centered, origin in the middle
+  - Pyung: the dumbbell fixes the overlap at 0 for every district, so all rows are centered on it.
+- [x] pair the figure with a statewide map, match districts by color or by name
+  - Pyung: a ΔC locator map follows each dumbbell, matched by district number and by direction color.
+- [x] basis differs by analysis. minority version on total population, partisan version on total votes
+  - Pyung: the minority dumbbell is on total population, the partisan one on the two-party vote.
+- [x] whether to use a total-population axis and a VAP axis at all
+  - Pyung: one basis per version, total population for minority and votes for partisan.
+- [x] size encoding
+  - Pyung: dot area encodes the region's size (population or votes).
 
 
 ## Outputs
